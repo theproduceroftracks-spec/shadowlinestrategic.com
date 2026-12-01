@@ -19,6 +19,20 @@
 <link rel="icon" type="image/svg+xml" href="assets/shadowline-signal.svg">
 
 <link rel="stylesheet" href="site.css">
+<style>
+.proof{background:var(--ink);border-top:1px solid var(--rule-d);border-bottom:1px solid var(--rule-d)}
+.proof-strip{list-style:none;max-width:var(--max);margin:0 auto;padding:18px var(--pad);display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#e2d7c4}
+.proof-strip li::before{content:"✓ ";color:var(--signal)}
+.svc{list-style:none;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc-card{border:1px solid var(--rule-d);padding:26px;color:#e2d7c4;display:flex;flex-direction:column;gap:10px}
+.svc-card h3{font-size:clamp(24px,2.4vw,30px);color:var(--bone);margin:0}
+.svc-card p{margin:0}
+.svc-price{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--signal);text-transform:uppercase}
+.svc-card .arrow-link{margin-top:auto}
+.assure{max-width:var(--max);margin:26px auto 0;padding:0 var(--pad);color:var(--muted-d);font-size:15px}
+.assure b{color:var(--bone)}
+@media (max-width:860px){.svc{grid-template-columns:1fr}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://shadowlinestrategic.com/#organization","name":"Shadowline Strategic","legalName":"Shadowline Strategic LLC","url":"https://shadowlinestrategic.com/","logo":"https://shadowlinestrategic.com/assets/shadowline-share.png","description":"Independent record label and media company.","sameAs":["https://www.linkedin.com/company/shadowline-strategic/"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -32,11 +46,11 @@
       <span class="brand-word">Shadowline<span>Strategic</span></span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#record">Record</a>
       <a href="find-me/">Case study</a>
-      <a href="#company">Company</a>
-      <a class="nav-cta" href="#contact">Discuss your project</a>
+      <a class="nav-cta" href="release-check/">Pre-release check</a>
     </nav>
   </div>
 </header>
@@ -47,15 +61,15 @@
 <section id="top" class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="kicker">Independent record label &amp; media company</p>
-    <h1 id="hero-title">Every record opens a&nbsp;door.</h1>
-    <p class="lede">Shadowline Strategic is an independent record label and media company. We release original music and create the artwork, animated films and interactive experiences that carry it further.</p>
+    <h1 id="hero-title">Independent releases, built&nbsp;right.</h1>
+    <p class="lede">Shadowline Strategic gets independent releases registered and ready before launch, licenses original catalog music, and builds the films and interactive work around a record.</p>
     <div class="actions">
-      <a class="btn btn-light" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
-      <a class="btn btn-line" href="#contact">Discuss your project</a>
+      <a class="btn btn-light" href="release-check/">Pre-release check, $150</a>
+      <a class="btn btn-line" href="license/">License music</a>
     </div>
     <dl class="now">
-      <dt>Now</dt>
-      <dd><a href="#find-me"><b>FIND ME</b> · The Producer of Tracks · out now</a></dd>
+      <dt>Proof</dt>
+      <dd><a href="find-me/"><b>FIND ME</b> · our own album, released, registered and on the radio</a></dd>
     </dl>
   </div>
   <figure class="hero-door" aria-labelledby="triptych-cap">
@@ -83,12 +97,52 @@
   </figure>
 </section>
 
+<!-- PROOF STRIP -->
+<section class="proof" aria-label="On the record">
+  <ul class="proof-strip">
+    <li>Bluestown Radio on Arrow Classic Rock (NL)</li>
+    <li>DOC Radio rotation</li>
+    <li>Bluestown Music feature</li>
+    <li>All 11 FIND ME songs registered with ASCAP before release</li>
+  </ul>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="work" aria-labelledby="svc-title">
+  <header class="sec-head">
+    <p class="idx">I</p>
+    <h2 id="svc-title">What we do</h2>
+    <p class="sec-note">Price and deliverables in writing before any work begins.</p>
+  </header>
+  <ul class="svc">
+    <li class="svc-card">
+      <p class="svc-price">$150 per single</p>
+      <h3>Pre-release check</h3>
+      <p>Metadata and artwork checked, songwriting and recording registrations set up, a proof folder, and a one-page report before your song goes to stores.</p>
+      <a class="arrow-link" href="release-check/">See the check <span aria-hidden="true">→</span></a>
+    </li>
+    <li class="svc-card">
+      <p class="svc-price">From $35</p>
+      <h3>Music licensing</h3>
+      <p>Songs from our catalog for videos, churches, podcasts and films. One owner clears every right, with a written license.</p>
+      <a class="arrow-link" href="license/">License a song <span aria-hidden="true">→</span></a>
+    </li>
+    <li class="svc-card">
+      <p class="svc-price">Quoted in writing</p>
+      <h3>Custom work</h3>
+      <p>Films, artwork and interactive rooms built around a record, scoped and priced before we start.</p>
+      <a class="arrow-link" href="#contact">Discuss your project <span aria-hidden="true">→</span></a>
+    </li>
+  </ul>
+  <p class="assure"><b>Rights you can check.</b> Every release we touch has its registrations on record, its provenance documented, and its deliverables and price in writing. On our own catalog, how each song was made is stated plainly.</p>
+</section>
+
 <!-- 2. FEATURED PROJECT -->
 <section id="work" class="work" aria-labelledby="work-title">
   <header class="sec-head">
-    <p class="idx">I</p>
+    <p class="idx">II</p>
     <h2 id="work-title">The work</h2>
-    <p class="sec-note">Records, film and interactive work from Shadowline and its flagship artist.</p>
+    <p class="sec-note">Proof of the pipeline: a record, a film and interactive rooms. The full story lives on the artist site.</p>
   </header>
 
   <article id="find-me" class="feature" aria-labelledby="fm-title">
@@ -111,49 +165,6 @@
     </div>
   </article>
 
-  <ol class="ways" aria-label="FIND ME: one story, four ways in">
-    <li class="way reveal">
-      <p class="way-n">01 · Song</p>
-      <picture>
-        <source srcset="assets/bid-me-come-480.webp" type="image/webp">
-        <img src="assets/bid-me-come-480.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Bid Me Come single cover: a hand reaches up out of a storm-churned sea">
-      </picture>
-      <h4>Bid Me Come</h4>
-      <p class="meta">Single · released November 6, 2026</p>
-      <p class="links"><a href="https://open.spotify.com/track/58xMKg0IJb6fF8shOg2Est">Spotify ↗</a> <a href="https://music.apple.com/us/album/bid-me-come-single/6826379425">Apple Music ↗</a> <a href="https://www.youtube.com/watch?v=t57ehuztoIM">YouTube ↗</a></p>
-    </li>
-    <li class="way reveal">
-      <p class="way-n">02 · Song</p>
-      <picture>
-        <source srcset="assets/the-floor-moved-480.webp" type="image/webp">
-        <img src="assets/the-floor-moved-480.jpg" width="480" height="480" loading="lazy" decoding="async" alt="The Floor Moved single cover: a broken shackle on the stone floor of a cell with an open iron door">
-      </picture>
-      <h4>The Floor Moved</h4>
-      <p class="meta">Single · released October 23, 2026</p>
-      <p class="links"><a href="https://distrokid.com/hyperfollow/theproduceroftracks/the-floor-moved">All platforms ↗</a></p>
-    </li>
-    <li class="way reveal">
-      <p class="way-n">03 · Film</p>
-      <a class="way-media" href="#film">
-        <img src="assets/stone-forgot.jpg" width="320" height="568" loading="lazy" decoding="async" alt="">
-        <span class="sr">Watch</span>
-      </a>
-      <h4><a href="#film">Stone Forgot</a></h4>
-      <p class="meta">Animated short · set to The Floor Moved</p>
-    </li>
-    <li class="way reveal">
-      <p class="way-n">04 · Room</p>
-      <a class="way-media" href="#rooms">
-        <picture>
-          <source srcset="assets/floor-room-v2-still-480.webp" type="image/webp">
-          <img src="assets/floor-room-v2-still-480.jpg" width="480" height="270" loading="lazy" decoding="async" alt="">
-        </picture>
-        <span class="sr">Enter</span>
-      </a>
-      <h4><a href="#rooms">Encounters &amp; the Room</a></h4>
-      <p class="meta">Interactive song encounters</p>
-    </li>
-  </ol>
 
   <!-- FILM -->
   <article id="film" class="film" aria-labelledby="film-title">
@@ -205,13 +216,13 @@
 <!-- 3. RECORD -->
 <section id="record" class="record" aria-labelledby="record-title">
   <header class="sec-head">
-    <p class="idx">II</p>
+    <p class="idx">III</p>
     <h2 id="record-title">On the record</h2>
     <p class="sec-note">Releases, press and radio, with sources.</p>
   </header>
   <ol class="ledger">
-    <li><time datetime="2026-10-23">Oct 23, 2026</time><span class="kind">Release</span><span class="what">The Floor Moved, single</span><a href="https://distrokid.com/hyperfollow/theproduceroftracks/the-floor-moved">Listen ↗</a></li>
-    <li><time datetime="2026-11-06">Nov 6, 2026</time><span class="kind">Release</span><span class="what">Bid Me Come, single</span><a href="https://open.spotify.com/track/58xMKg0IJb6fF8shOg2Est">Spotify ↗</a></li>
+    <li><time datetime="2026-10-23">Oct 23, 2026</time><span class="kind">Release</span><span class="what">The Floor Moved, single</span><a href="https://open.spotify.com/album/6yffGzkoRl16QHcIRfoFs1">On FIND ME ↗</a></li>
+    <li><time datetime="2026-11-06">Nov 6, 2026</time><span class="kind">Release</span><span class="what">Bid Me Come, single</span><a href="https://open.spotify.com/album/6yffGzkoRl16QHcIRfoFs1">On FIND ME ↗</a></li>
     <li><time datetime="2026-11-09">Nov 9, 2026</time><span class="kind">Press</span><span class="what">Bid Me Come featured by Bluestown Music (Netherlands)</span><a href="https://bluestownmusic.nl/new-single-producer-of-tracks-bid-me-come/">Read the feature ↗</a></li>
     <li><time datetime="2026-11-11">Nov 11, 2026</time><span class="kind">Radio</span><span class="what">Bid Me Come aired on Bluestown Radio, Arrow Classic Rock (Netherlands)</span><a href="https://www.arrow.nl/programming/bluestown">The show ↗</a></li>
     <li><time datetime="2026-11-20">Nov 20, 2026</time><span class="kind">Release</span><span class="what">FIND ME, album</span><a href="https://open.spotify.com/album/6yffGzkoRl16QHcIRfoFs1">Spotify ↗</a></li>
@@ -222,7 +233,7 @@
 <!-- 4. COMPANY (light) -->
 <section id="company" class="company" aria-labelledby="company-title">
   <header class="sec-head">
-    <p class="idx">III</p>
+    <p class="idx">IV</p>
     <h2 id="company-title">The company</h2>
   </header>
   <div class="company-grid">
@@ -247,7 +258,7 @@
 <!-- 5. CONTACT (light) -->
 <section id="contact" class="contact" aria-labelledby="contact-title">
   <header class="sec-head">
-    <p class="idx">IV</p>
+    <p class="idx">V</p>
     <h2 id="contact-title">Discuss your project</h2>
   </header>
   <div class="contact-grid">
@@ -261,7 +272,7 @@
     </div>
     <div class="contact-side">
       <article id="creator-program" class="side-item" aria-labelledby="icp-title">
-        <h3 id="icp-title">Independent Creator Program</h3>
+        <h3 id="icp-title">Pre-release check</h3>
         <p>A pre-release check for your single: metadata and artwork checked, songwriting and recording registrations set up, a proof folder and a one-page report.</p>
         <a class="arrow-link" href="release-check/">See the pre-release check, $150 per single <span aria-hidden="true">→</span></a>
       </article>
