@@ -244,3 +244,9 @@ p{margin:0 0 1em}
 .founder-title{font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--ink);margin-bottom:8px}
 .founder p{font-size:15px;color:var(--muted-l);margin:0}
 .inline-target{display:inline-block;padding:12px 0;line-height:20px}
+
+/* Dec 9: review pull-quote above the record ledger */
+.review-pull{max-width:var(--max);margin:0 auto 22px;padding:0 var(--pad)}
+.review-pull p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.35;font-style:italic;border-inline-start:3px solid var(--signal);padding-inline-start:16px}
+.review-pull footer{margin:8px 0 0;padding-inline-start:19px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;opacity:.8}
+.review-pull a{color:inherit}
