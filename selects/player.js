@@ -23,6 +23,9 @@ async function init(){
   el('status').textContent=name;audio.setAttribute('aria-label',name);
   el('fallback').hidden=true;mark();if(start)play();
  }
+ const platforms=document.createElement('div');
+ platforms.style.cssText='margin:12px 0 0;font-size:15px;border-top:1px solid var(--rule-d);padding-top:12px';
+ el('bar').after(platforms);
  function render(){
   const [slug,id]=location.hash.slice(1).split('/');
   group=data.sets.find(g=>g.slug===slug)||data.sets[0];
@@ -31,6 +34,19 @@ async function init(){
   el('cover').src='../assets/'+group.art;
   el('number').textContent='FIND ME · Set 0'+(idx+1)+' / 03';
   el('title').textContent=group.title;el('note').textContent=group.note;
+  platforms.replaceChildren();
+  if(group.spotify && group.youtube && group.guest){
+   const guest=document.createElement('div');
+   guest.textContent='Bonus pick on streaming · '+group.guest;
+   guest.style.color='var(--muted-d)';
+   platforms.append(guest);
+   for(const key of ['spotify','youtube']){
+    const a=document.createElement('a');
+    a.href=group[key];a.textContent=key==='spotify'?'Spotify ↗':'YouTube ↗';
+    a.style.cssText='display:inline-flex;align-items:center;min-height:44px;margin-right:24px';
+    platforms.append(a);
+   }
+  }
   el('queue').replaceChildren();
   group.songs.forEach((n,i)=>{
    const b=document.createElement('button');b.append(document.createElement('span'),data.tracks[n-1]);

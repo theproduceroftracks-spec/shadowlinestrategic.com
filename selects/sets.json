@@ -1,12 +1,65 @@
 {
-  "artist":"The Producer of Tracks",
-  "record":"FIND ME",
-  "signup":"https://payhip.com/ShadowlineStrategic#content-section-oWVKDKqezA",
-  "shop":"https://payhip.com/b/vnOIC",
-  "tracks":["Same Well, Same Thirst","Bid Me Come","The Roof","The Blood Still Speaks","Medicine of Immortality","From the Beginning","Pinch of Incense","The Floor Moved","Where Are Our Hands","The Name Has Weight","Ascendant"],
-  "sets":[
-    {"slug":"fault-lines","title":"Fault Lines","note":"Start on a rooftop with a king who thinks he got away with it. Three songs about the moment the ground gives way.","songs":[3,4,8],"art":"floor-room-v2-still-960.webp"},
-    {"slug":"deep-water","title":"Deep Water","note":"A well, a storm and a hand reaching back. Start here if you’ve ever asked for a sign and then lost your nerve.","songs":[1,2,6,9],"art":"bid-me-come-480.webp"},
-    {"slug":"the-table","title":"The Table","note":"From the altar to the table. Four songs about what we worship, what it costs and what sustains us.","songs":[5,7,10,11],"art":"find-me-960.webp"}
+  "artist": "The Producer of Tracks",
+  "record": "FIND ME",
+  "signup": "https://payhip.com/ShadowlineStrategic#content-section-oWVKDKqezA",
+  "shop": "https://payhip.com/b/vnOIC",
+  "tracks": [
+    "Same Well, Same Thirst",
+    "Bid Me Come",
+    "The Roof",
+    "The Blood Still Speaks",
+    "Medicine of Immortality",
+    "From the Beginning",
+    "Pinch of Incense",
+    "The Floor Moved",
+    "Where Are Our Hands",
+    "The Name Has Weight",
+    "Ascendant"
+  ],
+  "sets": [
+    {
+      "slug": "fault-lines",
+      "title": "Fault Lines",
+      "note": "Start on a rooftop with a king who thinks he got away with it. Three songs about the moment the ground gives way.",
+      "songs": [
+        3,
+        4,
+        8
+      ],
+      "art": "floor-room-v2-still-960.webp",
+      "spotify": "https://open.spotify.com/playlist/73tOlKQPdr2hgHpyUBYZEH",
+      "youtube": "https://www.youtube.com/playlist?list=PLcOX8riCcVcg",
+      "guest": "Disciple · Radical"
+    },
+    {
+      "slug": "deep-water",
+      "title": "Deep Water",
+      "note": "A well, a storm and a hand reaching back. Start here if you’ve ever asked for a sign and then lost your nerve.",
+      "songs": [
+        1,
+        2,
+        6,
+        9
+      ],
+      "art": "bid-me-come-480.webp",
+      "spotify": "https://open.spotify.com/playlist/0HU6rhawub2jbjdL6qH1Et",
+      "youtube": "https://www.youtube.com/playlist?list=PLe0BkcMpzrz4",
+      "guest": "Josh Garrels · Farther Along"
+    },
+    {
+      "slug": "the-table",
+      "title": "The Table",
+      "note": "From the altar to the table. Four songs about what we worship, what it costs and what sustains us.",
+      "songs": [
+        5,
+        7,
+        10,
+        11
+      ],
+      "art": "find-me-960.webp",
+      "spotify": "https://open.spotify.com/playlist/5FZxFDKhdYEVxTpiJijxRg",
+      "youtube": "https://www.youtube.com/playlist?list=PLL2-ygI0Vul4",
+      "guest": "The Gray Havens · Ghost of a King"
+    }
   ]
 }
