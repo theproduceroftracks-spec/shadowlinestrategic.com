@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadowline Selects | FIND ME by The Producer of Tracks</title>
+<meta name="description" content="Three free playlists from FIND ME. Hear all 11 songs from The Producer of Tracks and follow Shadowline for the next selection.">
+<link rel="canonical" href="https://shadowlinestrategic.com/selects/">
+<meta property="og:image" content="https://shadowlinestrategic.com/assets/find-me.jpg">
+<link rel="icon" href="../assets/shadowline-signal.svg"><link rel="stylesheet" href="../site.css">
+<style>
+main{max-width:1130px;margin:auto;padding:32px var(--pad) 56px}
+h1{font-size:clamp(42px,7vw,88px);letter-spacing:-.045em}
+h1 i,.over{color:var(--signal)}
+.over{font:12px var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+#sets{display:flex;margin:25px 0;gap:8px}
+#sets a{flex:1;border:1px solid var(--rule-d);padding:12px 5px;text-decoration:none;text-align:center;font-size:clamp(13px,2vw,18px)}
+#sets a[aria-current]{background:var(--bone);color:var(--ink)}
+#deck[hidden]{display:none}#deck{display:grid;grid-template-columns: 4fr 5fr;gap:clamp(20px,5vw,64px)}
+#cover{width:100%;aspect-ratio:1;object-fit:cover}
+h2{font-size:clamp(30px,4vw,50px)}
+#note{margin:12px 0;color:var(--muted-d);line-height:1.4}
+button{cursor:pointer;background:none;color:inherit;font:inherit;min-height:44px}
+#queue button{display:flex;align-items:center;gap:14px;border:0;border-top:1px solid var(--rule-d);width:100%;text-align:left;padding:10px 0}
+#queue button[aria-current],button:hover{color:var(--signal)}
+#queue span{font:13px var(--mono);min-width:22px}
+#deck audio{width:100%;display:block;height:44px;margin:10px 0}
+#bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
+#bar button{border:0;padding:0 4px}
+#status{text-align:center;line-height:1.2}
+#join{border-top:1px solid var(--rule-d);margin-top:32px;padding-top:25px;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#join p{max-width:50ch;font-size:15px;color:var(--muted-d);margin:6px 0}
+#join .btn{display:flex;margin-bottom:12px}
+#join h2{font-size:32px}
+@media(max-width:720px){#deck{display:block}#cover{height:128px;margin-bottom:18px}main{padding-top:20px}#sets{margin:18px 0}#note{font-size:15px}.mast-in>a:last-child{font-size:14px}#sets a{display:grid;place-items:center}}
+</style></head><body>
+<header class="mast"><div class="mast-in"><a class="brand" href="/"><img src="../assets/shadowline-signal.svg" width="34" height="34" alt=""><span class="brand-word">Shadowline<span>Strategic</span></span></a><a href="/">← Back home</a></div></header>
+<main><p class="over">Issue 01 · The Producer of Tracks</p><h1>Shadowline <i>Selects</i></h1>
+<nav id="sets" aria-label="Choose a playlist"></nav>
+<section id="deck" hidden><img id="cover" alt="" src="../assets/floor-room-v2-still-960.webp">
+<div><p class="over" id="number">FIND ME</p><h2 id="title"></h2><p id="note"></p>
+<div id="queue"></div><audio id="sound" controls preload="metadata" aria-label="Listen to selected song"></audio>
+<div id="bar"><button id="prev">← Prev</button><strong id="status" aria-live="polite"></strong><button id="next">Next →</button></div></div></section>
+<p id="fallback"><a href="https://theproduceroftracks.com/find-me/">Listen on the artist site ↗</a></p>
+<section id="join"><div><h2>Hear the next selection.</h2><p>Choose Follow on our Payhip store and enter your email for new music and editions from Shadowline. Free to join. No purchase needed.</p></div><div><a class="btn btn-light" id="follow" href="https://payhip.com/ShadowlineStrategic#content-section-oWVKDKqezA">Get email updates ↗</a><a href="https://payhip.com/b/vnOIC">Album + 56-page book · $19.99 ↗</a></div></section></main>
+<script src="player.js"></script></body></html>
