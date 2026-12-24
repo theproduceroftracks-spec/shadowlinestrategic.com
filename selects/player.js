@@ -1,7 +1,7 @@
 'use strict';
 const el=id=>document.getElementById(id), audio=el('sound');
 async function init(){
- const data=await (await fetch('sets.json')).json();
+ const data=await (await fetch('sets.json?v=selects02')).json();
  const links=data.sets.map(g=>{
   const a=document.createElement('a');a.href='#'+g.slug;a.textContent=g.title;el('sets').append(a);return a;
  });
