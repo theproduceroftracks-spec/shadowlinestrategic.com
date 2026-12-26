@@ -60,3 +60,42 @@ async function init(){
  window.addEventListener('hashchange',render);render();el('deck').hidden=false;
 }
 init().catch(()=>{el('deck').hidden=true;el('fallback').hidden=false});
+
+;(()=>{
+ if(location.hostname!=='shadowlinestrategic.com'||!window.crypto?.randomUUID||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+ try {
+ const q=new URLSearchParams(location.search),ss=sessionStorage, page=location.pathname.replace(/index\.html$/,'');
+ if(q.has('qa'))ss.setItem('slqa',q.get('qa')==='1'?'1':'0');
+ const qa=Number(ss.getItem('slqa')==='1'),id=ss.getItem('slTab')||crypto.randomUUID();
+ ss.setItem('slTab',id);
+ const view=crypto.randomUUID().slice(0,8);
+ let tags={src:q.get('utm_source'),med:q.get('utm_medium'),cmp:q.get('utm_campaign'),cnt:q.get('utm_content')};
+ if(tags.src||tags.cmp)ss.setItem('slCampaign',JSON.stringify(tags));
+ else tags=JSON.parse(ss.getItem('slCampaign')||'{}');
+ let n=0;
+ function send(event,value=null){
+ const body=JSON.stringify({v:1,s:id,pv:view,p:page,q:qa,a:Number(!!navigator.webdriver),u:tags,ev:[[n++,0,event,null,value]]});
+ fetch('https://tpot-listens.shadowline-strategic-llc.workers.dev/label',{method:'POST',body,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+ }
+ send('page_view');
+ const seen=new WeakMap();
+ document.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)send('media_play')},true);
+ document.addEventListener('timeupdate',e=>{
+ const a=e.target;if(!(a instanceof HTMLAudioElement)||!Number.isFinite(a.duration)||!a.duration||seen.get(a)===a.currentSrc)return;
+ let t=0;for(let j=0;j<a.played.length;j++)t+=a.played.end(j)-a.played.start(j);
+ if(t>=.9*a.duration){seen.set(a,a.currentSrc);send('media_progress',90)}
+ },true);
+ function mark(a){
+ if(!a)return;
+ const u=new URL(a.href,location.href);
+ if(u.origin!=='https://theproduceroftracks.com')return;
+ if(!u.searchParams.has('utm_source')){
+ for(const [k,v] of Object.entries({source:'shadowline',medium:'referral',campaign:tags.cmp||'label',content:tags.cnt||page.split('/')[1]||'home'}))u.searchParams.set('utm_'+k,v);
+ }
+ if(qa)u.searchParams.set('qa','1');
+ a.href=u.href;return true;
+ }
+ document.querySelectorAll('a[href]').forEach(mark);
+ document.addEventListener('click',e=>{if(mark(e.target.closest?.('a[href]')))send('outbound')},true);
+ }catch{}
+})();
