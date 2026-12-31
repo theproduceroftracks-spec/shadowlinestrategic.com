@@ -58,6 +58,27 @@
 })();
 
 ;(()=>{
+ const params=new URLSearchParams(location.search);
+ const radio=location.pathname==='/'&&params.get('radio')==='1';
+ const offer=location.pathname==='/'&&params.get('utm_content')==='radio-offer-01';
+ const src=['instagram','youtube','facebook','tiktok','linkedin','shadowline'].includes(params.get('utm_source'))?params.get('utm_source'):'shadowline';
+ let frame;
+ if(radio){
+  document.title='Radio Desk | Shadowline Strategic';
+  frame=document.createElement('iframe');
+  frame.title='Radio Desk | Choose a track';
+  frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:none;background:#121310';
+  frame.addEventListener('load',()=>{
+   const cta=frame.contentDocument.querySelector('footer a');
+   if(!cta)return;
+   const to=new URL(cta.href);
+   to.searchParams.set('utm_source',src);
+   if(params.has('qa'))to.searchParams.set('qa',params.get('qa'));
+   cta.href=to.href;
+  });
+  frame.src='/assets/radio-desk.html';
+  document.body.replaceChildren(frame);
+ }
  if(location.hostname!=='shadowlinestrategic.com'||!window.crypto?.randomUUID||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
  try {
  const q=new URLSearchParams(location.search),ss=sessionStorage, page=location.pathname.replace(/index\.html$/,'');
@@ -66,7 +87,8 @@
  ss.setItem('slTab',id);
  const view=crypto.randomUUID().slice(0,8);
  let tags={src:q.get('utm_source'),med:q.get('utm_medium'),cmp:q.get('utm_campaign'),cnt:q.get('utm_content')};
- if(tags.src||tags.cmp)ss.setItem('slCampaign',JSON.stringify(tags));
+ if(radio||offer)tags={src,med:'demo',cmp:'artist-copy',cnt:radio?'radio-desk-01':'radio-offer-01'};
+ else if(tags.src||tags.cmp)ss.setItem('slCampaign',JSON.stringify(tags));
  else tags=JSON.parse(ss.getItem('slCampaign')||'{}');
  let n=0;
  function send(event,value=null){
@@ -74,6 +96,20 @@
  fetch('https://tpot-listens.shadowline-strategic-llc.workers.dev/label',{method:'POST',body,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
  }
  send('page_view');
+ if(frame)frame.addEventListener('load',()=>{
+  frame.contentDocument.addEventListener('play',ev=>{if(ev.target.tagName==='AUDIO')send('media_play')},true);
+ });
+ if(offer&&!qa&&!navigator.webdriver){
+  const pay=document.querySelector('#artist-bio a[href^="https://buy.stripe.com/"]');
+  if(pay){
+   const url=new URL(pay.href);
+   url.searchParams.set('client_reference_id','radio_desk_01_'+src);
+   url.searchParams.set('utm_source',src);
+   url.searchParams.set('utm_campaign','artist-copy');
+   url.searchParams.set('utm_content','radio-desk-01');
+   pay.href=url.href;
+  }
+ }
  const seen=new WeakMap();
  document.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)send('media_play')},true);
  document.addEventListener('timeupdate',e=>{
@@ -92,6 +128,6 @@
  a.href=u.href;return true;
  }
  document.querySelectorAll('a[href]').forEach(mark);
- document.addEventListener('click',e=>{if(mark(e.target.closest?.('a[href]')))send('outbound')},true);
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(offer&&a?.matches('#artist-bio a[href^="https://buy.stripe.com/"]'))send('outbound',125);else if(mark(a))send('outbound')},true);
  }catch{}
 })();
