@@ -23,6 +23,14 @@
 .proof{background:var(--ink);border-top:1px solid var(--rule-d);border-bottom:1px solid var(--rule-d)}
 .proof-strip{list-style:none;max-width:var(--max);margin:0 auto;padding:18px var(--pad);display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#e2d7c4}
 .proof-strip li::before{content:"✓ ";color:var(--signal)}
+#artist-bio{scroll-margin-top:110px;max-width:var(--max);margin:0 auto 18px;padding:0 var(--pad)}
+.pitch-panel{background:var(--ink-2);border:1px solid var(--rule-d);border-top:3px solid var(--signal);padding:clamp(20px,3vw,38px);display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(22px,4vw,68px)}
+.pitch-panel h3{font-size:clamp(32px,3.5vw,48px);margin:8px 0 16px}
+.pitch-panel p{margin:0 0 12px}
+.pitch-panel p:last-child{margin:0}
+.pitch-panel .brief{border-left:1px solid var(--rule-d);padding-left:clamp(18px,3vw,34px);align-self:center;font-size:15px;color:#e2d7c4}
+.pitch-panel .btn{margin:6px 0 12px;justify-content:center}
+@media(max-width:800px){.pitch-panel{grid-template-columns:1fr}.pitch-panel .brief{border:0;border-top:1px solid var(--rule-d);padding:18px 0 0}.pitch-panel .btn{width:100%}}
 .svc{list-style:none;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .svc-card{border:1px solid var(--rule-d);padding:26px;color:#e2d7c4;display:flex;flex-direction:column;gap:10px}
 .svc-card h3{font-size:clamp(24px,2.4vw,30px);color:var(--bone);margin:0}
@@ -68,7 +76,8 @@
     <h1 id="hero-title">Independent releases, built&nbsp;right.</h1>
     <p class="lede">Shadowline Strategic gets independent releases registered and ready before launch, licenses original catalog music, and builds the films and interactive work around a record.</p>
     <div class="actions">
-      <a class="btn btn-light" href="release-check/">Pre-release check, $150</a>
+      <a class="btn btn-light" href="#artist-bio">Artist bio &amp; radio pitch, $125</a>
+      <a class="btn btn-line" href="release-check/">Pre-release check, $150</a>
       <a class="btn btn-line" href="license/">License music</a>
       <a class="btn btn-line" href="selects/">Play Shadowline Selects →</a>
     </div>
@@ -119,6 +128,22 @@
     <h2 id="svc-title">What we do</h2>
     <p class="sec-note">Price and deliverables in writing before any work begins.</p>
   </header>
+  <article id="artist-bio" aria-labelledby="pitch-title">
+    <div class="pitch-panel">
+      <div>
+        <p class="svc-price">One artist · One song · $125 USD</p>
+        <h3 id="pitch-title">Artist Bio and Radio Pitch</h3>
+        <p>What would a radio host say in the ten seconds before your song starts? Patrick listens to your track and writes the introduction around what makes it yours.</p>
+        <p>Get a 150-word artist bio, a 40-word profile and one pitch for a radio show or publication you choose. Two subject lines and a listening link check are included.</p>
+      </div>
+      <div class="brief">
+        <p><strong>After checkout</strong>, email your listening link, credits, release date, story and target outlet to <a href="mailto:shadowlinestrategic@gmail.com?subject=Artist%20bio%20and%20radio%20pitch">Shadowline</a>. Tell us what to keep private.</p>
+        <p>Editable copy and PDF within six days of receiving your complete brief. One revision included.</p>
+        <a class="btn btn-light" href="https://buy.stripe.com/bJeeV57fw3en6Mi0VQ7Vm04">Buy the package · $125 <span aria-hidden="true">↗</span></a>
+        <p>One-time payment via Stripe. You send the pitch. Airplay and coverage are never guaranteed.</p>
+      </div>
+    </div>
+  </article>
   <ul class="svc">
     <li class="svc-card">
       <p class="svc-price">$150 per single</p>
@@ -139,7 +164,7 @@
       <a class="arrow-link" href="#contact">Discuss your project <span aria-hidden="true">→</span></a>
     </li>
   </ul>
-  <p class="assure"><b>Rights you can check.</b> Every release we touch has its registrations on record, its provenance documented, and its deliverables and price in writing. On our own catalog, how each song was made is stated plainly.</p>
+  <p class="assure"><b>Rights you can check.</b> The pre-release check documents registrations and how the recording was made. Every service has its own written scope and price. On our own catalog, how each song was made is stated plainly.</p>
 </section>
 
 <!-- 2. FEATURED PROJECT -->
